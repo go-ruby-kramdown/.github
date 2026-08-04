@@ -13,6 +13,7 @@
   <a href="https://github.com/go-ruby-kramdown/kramdown/blob/main/LICENSE"><img alt="License: BSD-3-Clause" src="https://img.shields.io/badge/license-BSD--3--Clause-blue?style=flat-square"></a>
   <img alt="Go 1.26.4+" src="https://img.shields.io/badge/go-1.26.4%2B-00ADD8?style=flat-square&logo=go&logoColor=white">
   <img alt="Coverage 100%" src="https://img.shields.io/badge/coverage-100%25-1a7f37?style=flat-square">
+  <a href="https://github.com/go-ruby-kramdown/kramdown#conformance--testing"><img alt="Conformance 190/198 (95.96%)" src="https://img.shields.io/badge/conformance-190%2F198%20(95.96%25)-1a7f37?style=flat-square"></a>
 </p>
 
 ---
@@ -42,12 +43,22 @@ coverage, CI green across 6 arches and 3 OSes.
 
 ## Status
 
-**Pure-Go, CGO=0, differential-tested.** A faithful port of Ruby's `kramdown`, validated
-against the system `ruby` at 100% coverage, `gofmt` + `go vet` clean, CI green
-across the six 64-bit Go targets (amd64, arm64, riscv64, loong64, ppc64le,
+**Pure-Go, CGO=0, differential-tested.** A faithful port of Ruby's `kramdown`,
+validated against the system `ruby` at 100% coverage, `gofmt` + `go vet` clean, CI
+green across the six 64-bit Go targets (amd64, arm64, riscv64, loong64, ppc64le,
 s390x — including the big-endian lane). It is bound into the
 [go-embedded-ruby](https://github.com/go-embedded-ruby/ruby) (`rbgo`) ecosystem
 as a native module.
+
+**Conformance: 190 of 198 corpus cases (95.96%) render byte-exact against the Ruby
+`kramdown` 2.5.2 gem.** It is not spec-complete — the remaining 8 cases are LaTeX
+math (needs a math engine), two Rouge syntax-highlighting cases (need a PHP lexer /
+custom formatter), and two advanced IAL / attribute-list cases. Already ported: the
+full `Parser::Html` raw-HTML front-end and `html_to_native`, table-of-contents, the
+HTML entity table, footnotes, smart quotes, header options, transliterated IDs, and
+CJK line-breaks. See the library's
+[Conformance & testing](https://github.com/go-ruby-kramdown/kramdown#conformance--testing)
+for the measured breakdown.
 
 BSD-3-Clause.
 
